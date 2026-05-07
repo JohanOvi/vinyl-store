@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h1>Catálogo de Vinilos</h1>
+
+{% if vinyls %}
+<div class="grid">
+    {% for v in vinyls %}
+    <div class="card">
+        {% if v[7] %}
+            <img src="{{ v[7] }}" alt="{{ v[1] }}">
+        {% endif %}
+        <h2>{{ v[1] }}</h2>
+        <p class="artist">{{ v[2] }}</p>
+        <p>{{ v[3] }} · {{ v[6] }}</p>
+        <p class="price">${{ "%.2f"|format(v[4]) }}</p>
+        <p>Stock: {{ v[5] }}</p>
+        <div class="actions">
+            <a href="{{ url_for('edit', id=v[0]) }}" class="btn btn-edit">Editar</a>
+            <form action="{{ url_for('delete', id=v[0]) }}" method="POST"
+                  onsubmit="return confirm('¿Eliminar este vinilo?')">
+                <button type="submit" class="btn btn-delete">Eliminar</button>
+            </form>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+    <p>No hay vinilos registrados. <a href="{{ url_for('add') }}">¡Agrega el primero!</a></p>
+{% endif %}
+
+{% endblock %}

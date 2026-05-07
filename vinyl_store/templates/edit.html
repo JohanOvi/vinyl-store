@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h1>Editar Vinilo</h1>
+
+<div class="form-layout">
+  <form method="POST" class="form">
+      <label>Título</label>
+      <input type="text" name="titulo" value="{{ vinyl[1] }}" required>
+
+      <label>Artista</label>
+      <input type="text" name="artista" value="{{ vinyl[2] }}" required>
+
+      <label>Género</label>
+      <input type="text" name="genero" value="{{ vinyl[3] or '' }}">
+
+      <label>Precio</label>
+      <input type="number" step="0.01" name="precio" value="{{ vinyl[4] or '' }}">
+
+      <label>Stock</label>
+      <input type="number" name="stock" value="{{ vinyl[5] or '' }}">
+
+      <label>Fecha de lanzamiento</label>
+      <input type="date" name="release_date"
+            value="{{ vinyl[6].strftime('%Y-%m-%d') if vinyl[6] else '' }}">
+
+      <label>URL de imagen</label>
+      <input type="url" name="imagen_url" value="{{ vinyl[7] or '' }}">
+
+      <button type="submit" class="btn btn-save">Actualizar</button>
+      <a href="{{ url_for('index') }}" class="btn btn-cancel">Cancelar</a>
+  </form>
+
+  <div class="vinyl-deco">
+      <img src="{{ url_for('static', filename='images/vinyl2.svg') }}" 
+            alt="Vinyl" 
+            class="vinyl-spin">
+  </div>
+</div>
+
+
+{% endblock %}

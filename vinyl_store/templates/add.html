@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h1>Agregar Vinilo</h1>
+
+<div class="form-layout">
+    <form method="POST" class="form">
+        <label>Título</label>
+        <input type="text" name="titulo" required>
+
+        <label>Artista</label>
+        <input type="text" name="artista" required>
+
+        <label>Género</label>
+        <input type="text" name="genero">
+
+        <label>Precio</label>
+        <input type="number" step="0.01" name="precio">
+
+        <label>Stock</label>
+        <input type="number" name="stock">
+
+        <label>Fecha de lanzamiento</label>
+        <input type="date" name="release_date">
+
+        <label>URL de imagen</label>
+        <input type="url" name="imagen_url">
+
+        <button type="submit" class="btn btn-save">Guardar</button>
+        <a href="{{ url_for('index') }}" class="btn btn-cancel">Cancelar</a>
+    </form>
+
+    <div class="vinyl-deco">
+        <img src="{{ url_for('static', filename='images/vinyl2.svg') }}" 
+             alt="Vinyl" 
+             class="vinyl-spin">
+    </div>
+</div>
+
+{% endblock %}
